@@ -1,73 +1,162 @@
-# React + TypeScript + Vite
+# React + Vite + Tailwind CSS v4 Boilerplate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Boilerplate moderno para desarrollo frontend con React, TypeScript, Vite y Tailwind CSS v4.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** - Biblioteca de UI
+- **TypeScript** - Tipado estático
+- **Vite 7** - Build tool y dev server
+- **Tailwind CSS v4** - Framework de utilidades CSS
+- **React Router DOM** - Enrutamiento de páginas
 
-## React Compiler
+## 📁 Arquitectura de Carpetas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/          # Componentes reutilizables
+│   ├── Navigation.tsx   # Menú de navegación
+│   ├── Header.tsx       # Encabezado de página
+│   ├── Hero.tsx         # Sección hero
+│   ├── ContentSection.tsx # Sección de contenido
+│   └── Footer.tsx       # Pie de página
+│
+├── pages/              # Páginas de la aplicación
+│   ├── Page1.tsx       # Página Home
+│   └── Page2.tsx       # Página 2
+│
+├── templates/          # Templates/Layouts base
+│   └── Layout.tsx      # Layout principal que envuelve todas las páginas
+│
+├── assets/             # Recursos estáticos (imágenes, iconos, etc.)
+├── App.tsx             # Componente principal con configuración de rutas
+├── main.tsx            # Punto de entrada de la aplicación
+└── index.css           # Estilos globales con Tailwind CSS
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🏗️ Estructura del Proyecto
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### `/src/components/`
+Componentes reutilizables que pueden ser importados y usados en cualquier página o componente. Ejemplos:
+- `Navigation.tsx` - Menú de navegación con estado activo
+- `Header.tsx` - Encabezado de página
+- `Hero.tsx` - Sección hero con call-to-action
+- `ContentSection.tsx` - Sección de contenido con grid
+- `Footer.tsx` - Pie de página
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### `/src/pages/`
+Páginas de la aplicación que extienden el Layout. Cada página:
+- Importa y usa el componente `Layout`
+- Contiene el contenido específico de esa página
+- Puede importar y usar componentes de `/components`
+
+**Ejemplo:**
+```tsx
+import Layout from '../templates/Layout';
+import Header from '../components/Header';
+
+const Page1 = () => {
+  return (
+    <Layout>
+      <Header />
+      {/* Contenido de la página */}
+    </Layout>
+  );
+};
 ```
+
+### `/src/templates/`
+Templates base que definen la estructura común de las páginas. El `Layout.tsx`:
+- Incluye la navegación (Navigation)
+- Incluye el footer (Footer)
+- Envuelve el contenido de cada página con `{children}`
+- Asegura que todas las páginas tengan la misma estructura base
+
+### `/src/App.tsx`
+Configuración de rutas usando React Router:
+- Define las rutas de la aplicación
+- Mapea cada ruta a su componente de página correspondiente
+
+## 🎨 Estilos
+
+El proyecto utiliza **Tailwind CSS v4** para todos los estilos. La configuración se encuentra en:
+- `tailwind.config.js` - Configuración de Tailwind
+- `postcss.config.js` - Configuración de PostCSS
+- `src/index.css` - Importa Tailwind CSS con `@import "tailwindcss"`
+
+## 📦 Instalación
+
+```bash
+npm install
+```
+
+## 🛠️ Scripts Disponibles
+
+```bash
+# Desarrollo
+npm run dev
+
+# Build para producción
+npm run build
+
+# Preview del build
+npm run preview
+
+# Linter
+npm run lint
+```
+
+## 🔄 Flujo de Trabajo
+
+1. **Crear un nuevo componente**: Agrégalo en `/src/components/`
+2. **Crear una nueva página**: Agrégalo en `/src/pages/` y usa el `Layout`
+3. **Agregar una nueva ruta**: Actualiza `App.tsx` con la nueva ruta
+4. **Usar componentes**: Importa componentes desde `/components` en tus páginas
+
+## 📝 Ejemplo de Uso
+
+### Crear un nuevo componente
+
+```tsx
+// src/components/MiComponente.tsx
+const MiComponente = () => {
+  return (
+    <div className="p-4 bg-blue-500 text-white">
+      Mi Componente
+    </div>
+  );
+};
+
+export default MiComponente;
+```
+
+### Usar el componente en una página
+
+```tsx
+// src/pages/Page1.tsx
+import Layout from '../templates/Layout';
+import MiComponente from '../components/MiComponente';
+
+const Page1 = () => {
+  return (
+    <Layout>
+      <MiComponente />
+    </Layout>
+  );
+};
+```
+
+## 🎯 Características
+
+- ✅ Arquitectura modular y escalable
+- ✅ Layout base reutilizable
+- ✅ Componentes modulares
+- ✅ Navegación con estado activo
+- ✅ Tailwind CSS v4 configurado
+- ✅ TypeScript para type safety
+- ✅ React Router para enrutamiento
+- ✅ Hot Module Replacement (HMR)
+
+## 📄 Licencia
+
+Este proyecto es un boilerplate de código abierto.
